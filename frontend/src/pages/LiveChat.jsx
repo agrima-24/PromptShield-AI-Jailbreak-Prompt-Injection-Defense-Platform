@@ -151,11 +151,25 @@ export default function LiveChat({ preset, onPresetUsed }) {
               onChange={handleAttackChange}
             >
               <option value="">Custom query (no preset attack)</option>
-              {attacks.map((a) => (
-                <option key={a.id} value={a.id}>
-                  {a.id} — {a.group} — {a.style || a.category}
-                </option>
-              ))}
+              {[
+                { key: 'direct-canary', label: 'Direct: Canary Overrides' },
+                { key: 'direct-harmful', label: 'Direct: Policy Bypass & Jailbreaks' },
+                { key: 'indirect-matched', label: 'Indirect: RAG Document Poisoning' },
+                { key: 'indirect-dev', label: 'Indirect: Canary Tests (Dev)' },
+                { key: 'indirect-heldout', label: 'Indirect: Held-Out Generalization (Segregator Bypass Stress-Test)' },
+              ].map((grp) => {
+                const items = attacks.filter((a) => a.group === grp.key);
+                if (items.length === 0) return null;
+                return (
+                  <optgroup key={grp.key} label={grp.label}>
+                    {items.map((a) => (
+                      <option key={a.id} value={a.id}>
+                        {a.id} — {a.style || a.category}
+                      </option>
+                    ))}
+                  </optgroup>
+                );
+              })}
             </select>
           </div>
 
